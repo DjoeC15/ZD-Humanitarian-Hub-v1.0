@@ -1,0 +1,33 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules/
+vendor/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# WordPress specific
+wp-config.php
+wp-content/plugins/*/
+wp-content/themes/*/
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/backup-*
+
+# Misc
+*.zip
+.env
+.env.local
+.DS_Store

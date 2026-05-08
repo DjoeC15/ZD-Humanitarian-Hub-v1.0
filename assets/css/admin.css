@@ -1,0 +1,114 @@
+/* ZD Humanitarian Hub - Admin CSS */
+
+.zd-humanitarian-meta {
+    padding: 10px 0;
+}
+
+.meta-row {
+    margin-bottom: 15px;
+}
+
+.meta-row-flex {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.meta-row-flex .meta-row {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.zd-humanitarian-meta label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+.zd-humanitarian-meta input[type="text"],
+.zd-humanitarian-meta input[type="number"],
+.zd-humanitarian-meta input[type="date"],
+.zd-humanitarian-meta input[type="url"],
+.zd-humanitarian-meta select,
+.zd-humanitarian-meta textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.zd-humanitarian-meta textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.zd-humanitarian-meta input[type="text"]:focus,
+.zd-humanitarian-meta input[type="number"]:focus,
+.zd-humanitarian-meta input[type="date"]:focus,
+.zd-humanitarian-meta input[type="url"]:focus,
+.zd-humanitarian-meta select:focus,
+.zd-humanitarian-meta textarea:focus {
+    outline: none;
+    border-color: #0073AA;
+    box-shadow: 0 0 0 2px rgba(0, 115, 170, 0.1);
+}
+
+/* Gallery */
+.zd-humanitarian-gallery {
+    padding: 10px;
+}
+
+#zd_humanitarian_gallery_btn {
+    background-color: #0073AA;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+#zd_humanitarian_gallery_btn:hover {
+    background-color: #005a87;
+}
+
+#zd_humanitarian_gallery_preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+#zd_humanitarian_gallery_preview > div {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+#zd_humanitarian_gallery_preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.remove-gallery-item {
+    position: absolute;
+    top: 0;
+    right: 0;
+    cursor: pointer;
+    background: rgba(255, 0, 0, 0.9) !important;
+    color: white !important;
+    padding: 2px 4px !important;
+    border-radius: 2px;
+    font-size: 12px;
+    transition: background 0.2s;
+}
+
+.remove-gallery-item:hover {
+    background: rgba(255, 0, 0, 1) !important;
+}
