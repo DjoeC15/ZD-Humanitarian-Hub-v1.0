@@ -1,0 +1,916 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ZD Humanitarian Hub 2.0.0\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: zd-humanitarian-hub\n"
+
+#: includes/class-zd-hub-admin.php:90
+msgid "— Select —"
+msgstr "— Choisir —"
+
+#: includes/class-zd-hub-admin.php:126
+msgid "Choose a file"
+msgstr "Choisir un fichier"
+
+#: includes/class-zd-hub-admin.php:127 includes/class-zd-hub-term-meta.php:125
+msgid "Remove"
+msgstr "Retirer"
+
+#: includes/class-zd-hub-admin.php:139
+msgid "Choose photos"
+msgstr "Choisir des photos"
+
+#: includes/class-zd-hub-admin.php:139
+msgid "Remove all"
+msgstr "Tout retirer"
+
+#: includes/class-zd-hub-admin.php:165
+msgid "Nothing to select yet."
+msgstr "Rien à sélectionner pour l'instant."
+
+#: includes/class-zd-hub-admin.php:177
+msgid "— None —"
+msgstr "— Aucun —"
+
+#: includes/class-zd-hub-admin.php:236
+msgid "Beneficiaries or budget are filled in without a source: these figures will not be displayed until the source is given."
+msgstr "Bénéficiaires ou budget renseignés sans source : ces chiffres ne seront pas affichés tant que la source n'est pas indiquée."
+
+#: includes/class-zd-hub-admin.php:237
+msgid "Progress has no measurement date: it will not be displayed until the date is given."
+msgstr "L'avancement n'a pas de date de mesure : il ne sera pas affiché tant que la date n'est pas indiquée."
+
+#: includes/class-zd-hub-admin.php:256
+msgid "Publication consent"
+msgstr "Accord de publication"
+
+#: includes/class-zd-hub-admin.php:262
+msgid "Yes"
+msgstr "Oui"
+
+#: includes/class-zd-hub-admin.php:262
+msgid "No (hidden)"
+msgstr "Non (masqué)"
+
+#: includes/class-zd-hub-admin.php:267 includes/class-zd-hub-fields.php:92 includes/class-zd-hub-render.php:109 widgets/class-zd-hub-widgets.php:31 widgets/class-zd-hub-widgets.php:108 assets/js/blocks-editor.js:68
+msgid "Status"
+msgstr "Statut"
+
+#: includes/class-zd-hub-admin.php:268
+msgid "Code"
+msgstr "Code"
+
+#: includes/class-zd-hub-assets.php:56
+msgid "View the project"
+msgstr "Voir le projet"
+
+#: includes/class-zd-hub-blocks.php:44 includes/class-zd-hub-elementor.php:24
+msgid "Humanitarian Hub"
+msgstr "Humanitarian Hub"
+
+#: includes/class-zd-hub-content-types.php:47 includes/class-zd-hub-content-types.php:59 templates/taxonomy-domain.php:59 widgets/class-zd-hub-widgets.php:21 widgets/class-zd-hub-widgets.php:29
+msgid "Projects"
+msgstr "Projets"
+
+#: includes/class-zd-hub-content-types.php:48
+msgid "Project"
+msgstr "Projet"
+
+#: includes/class-zd-hub-content-types.php:49
+msgid "Add project"
+msgstr "Ajouter un projet"
+
+#: includes/class-zd-hub-content-types.php:50
+msgid "Add a new project"
+msgstr "Ajouter un nouveau projet"
+
+#: includes/class-zd-hub-content-types.php:51
+msgid "Edit project"
+msgstr "Modifier le projet"
+
+#: includes/class-zd-hub-content-types.php:52
+msgid "New project"
+msgstr "Nouveau projet"
+
+#: includes/class-zd-hub-content-types.php:53
+msgid "View project"
+msgstr "Voir le projet"
+
+#: includes/class-zd-hub-content-types.php:54
+msgid "View projects"
+msgstr "Voir les projets"
+
+#: includes/class-zd-hub-content-types.php:55
+msgid "Search projects"
+msgstr "Rechercher des projets"
+
+#: includes/class-zd-hub-content-types.php:56
+msgid "No projects found"
+msgstr "Aucun projet trouvé"
+
+#: includes/class-zd-hub-content-types.php:57
+msgid "No projects in the trash"
+msgstr "Aucun projet dans la corbeille"
+
+#: includes/class-zd-hub-content-types.php:58
+msgid "All projects"
+msgstr "Tous les projets"
+
+#: includes/class-zd-hub-content-types.php:75 includes/class-zd-hub-content-types.php:87 widgets/class-zd-hub-widgets.php:62 widgets/class-zd-hub-widgets.php:70
+msgid "Reports"
+msgstr "Rapports"
+
+#: includes/class-zd-hub-content-types.php:76
+msgid "Report"
+msgstr "Rapport"
+
+#: includes/class-zd-hub-content-types.php:77
+msgid "Add report"
+msgstr "Ajouter un rapport"
+
+#: includes/class-zd-hub-content-types.php:78
+msgid "Add a new report"
+msgstr "Ajouter un nouveau rapport"
+
+#: includes/class-zd-hub-content-types.php:79
+msgid "Edit report"
+msgstr "Modifier le rapport"
+
+#: includes/class-zd-hub-content-types.php:80
+msgid "New report"
+msgstr "Nouveau rapport"
+
+#: includes/class-zd-hub-content-types.php:81
+msgid "View report"
+msgstr "Voir le rapport"
+
+#: includes/class-zd-hub-content-types.php:82
+msgid "View reports"
+msgstr "Voir les rapports"
+
+#: includes/class-zd-hub-content-types.php:83
+msgid "Search reports"
+msgstr "Rechercher des rapports"
+
+#: includes/class-zd-hub-content-types.php:84
+msgid "No reports found"
+msgstr "Aucun rapport trouvé"
+
+#: includes/class-zd-hub-content-types.php:85
+msgid "No reports in the trash"
+msgstr "Aucun rapport dans la corbeille"
+
+#: includes/class-zd-hub-content-types.php:86
+msgid "All reports"
+msgstr "Tous les rapports"
+
+#: includes/class-zd-hub-content-types.php:117 widgets/class-zd-hub-widgets.php:136 widgets/class-zd-hub-widgets.php:144
+msgid "Partners"
+msgstr "Partenaires"
+
+#: includes/class-zd-hub-content-types.php:118
+msgid "Partner"
+msgstr "Partenaire"
+
+#: includes/class-zd-hub-content-types.php:119
+msgid "Add partner"
+msgstr "Ajouter un partenaire"
+
+#: includes/class-zd-hub-content-types.php:120
+msgid "Add a new partner"
+msgstr "Ajouter un nouveau partenaire"
+
+#: includes/class-zd-hub-content-types.php:121
+msgid "Edit partner"
+msgstr "Modifier le partenaire"
+
+#: includes/class-zd-hub-content-types.php:122
+msgid "New partner"
+msgstr "Nouveau partenaire"
+
+#: includes/class-zd-hub-content-types.php:123
+msgid "Search partners"
+msgstr "Rechercher des partenaires"
+
+#: includes/class-zd-hub-content-types.php:124
+msgid "No partners found"
+msgstr "Aucun partenaire trouvé"
+
+#: includes/class-zd-hub-content-types.php:125
+msgid "No partners in the trash"
+msgstr "Aucun partenaire dans la corbeille"
+
+#: includes/class-zd-hub-content-types.php:126
+msgid "All partners"
+msgstr "Tous les partenaires"
+
+#: includes/class-zd-hub-content-types.php:127
+msgid "Logo"
+msgstr "Logo"
+
+#: includes/class-zd-hub-content-types.php:128
+msgid "Set logo"
+msgstr "Définir le logo"
+
+#: includes/class-zd-hub-content-types.php:129
+msgid "Remove logo"
+msgstr "Retirer le logo"
+
+#: includes/class-zd-hub-content-types.php:130
+msgid "Use as logo"
+msgstr "Utiliser comme logo"
+
+#: includes/class-zd-hub-content-types.php:145 includes/class-zd-hub-render.php:310 widgets/class-zd-hub-widgets.php:169 widgets/class-zd-hub-widgets.php:177
+msgid "Team"
+msgstr "Équipe"
+
+#: includes/class-zd-hub-content-types.php:146
+msgid "Team member"
+msgstr "Membre de l'équipe"
+
+#: includes/class-zd-hub-content-types.php:147
+msgid "Add member"
+msgstr "Ajouter un membre"
+
+#: includes/class-zd-hub-content-types.php:148
+msgid "Add a new team member"
+msgstr "Ajouter un nouveau membre"
+
+#: includes/class-zd-hub-content-types.php:149
+msgid "Edit team member"
+msgstr "Modifier le membre"
+
+#: includes/class-zd-hub-content-types.php:150
+msgid "New team member"
+msgstr "Nouveau membre"
+
+#: includes/class-zd-hub-content-types.php:151
+msgid "Search team members"
+msgstr "Rechercher des membres"
+
+#: includes/class-zd-hub-content-types.php:152
+msgid "No team members found"
+msgstr "Aucun membre trouvé"
+
+#: includes/class-zd-hub-content-types.php:153
+msgid "No team members in the trash"
+msgstr "Aucun membre dans la corbeille"
+
+#: includes/class-zd-hub-content-types.php:154
+msgid "All members"
+msgstr "Tous les membres"
+
+#: includes/class-zd-hub-content-types.php:155
+msgid "Portrait"
+msgstr "Portrait"
+
+#: includes/class-zd-hub-content-types.php:156
+msgid "Set portrait"
+msgstr "Définir le portrait"
+
+#: includes/class-zd-hub-content-types.php:157
+msgid "Remove portrait"
+msgstr "Retirer le portrait"
+
+#: includes/class-zd-hub-content-types.php:158
+msgid "Use as portrait"
+msgstr "Utiliser comme portrait"
+
+#: includes/class-zd-hub-content-types.php:174
+msgid "Project categories"
+msgstr "Catégories de projets"
+
+#: includes/class-zd-hub-content-types.php:175 widgets/class-zd-hub-widgets.php:34
+msgid "Project category"
+msgstr "Catégorie de projet"
+
+#: includes/class-zd-hub-content-types.php:180
+msgid "Regions"
+msgstr "Régions"
+
+#: includes/class-zd-hub-content-types.php:181 includes/class-zd-hub-render.php:111 widgets/class-zd-hub-widgets.php:33 assets/js/blocks-editor.js:70
+msgid "Region"
+msgstr "Région"
+
+#: includes/class-zd-hub-content-types.php:186
+msgid "Localities"
+msgstr "Localités"
+
+#: includes/class-zd-hub-content-types.php:187
+msgid "Locality"
+msgstr "Localité"
+
+#: includes/class-zd-hub-content-types.php:192
+msgid "Report types"
+msgstr "Types de rapports"
+
+#: includes/class-zd-hub-content-types.php:193
+msgid "Report type"
+msgstr "Type de rapport"
+
+#: includes/class-zd-hub-content-types.php:198
+msgid "Intervention domains"
+msgstr "Domaines d'intervention"
+
+#: includes/class-zd-hub-content-types.php:199 templates/taxonomy-domain.php:26
+msgid "Intervention domain"
+msgstr "Domaine d'intervention"
+
+#: includes/class-zd-hub-content-types.php:204
+msgid "Team units"
+msgstr "Pôles"
+
+#: includes/class-zd-hub-content-types.php:205
+msgid "Team unit"
+msgstr "Pôle"
+
+#. translators: %s: taxonomy singular name
+#: includes/class-zd-hub-content-types.php:222
+#, php-format
+msgid "Add %s"
+msgstr "Ajouter : %s"
+
+#. translators: %s: taxonomy singular name
+#: includes/class-zd-hub-content-types.php:224
+#, php-format
+msgid "Edit %s"
+msgstr "Modifier : %s"
+
+#: includes/class-zd-hub-fields.php:39
+msgid "Planned"
+msgstr "Planifié"
+
+#: includes/class-zd-hub-fields.php:40
+msgid "Ongoing"
+msgstr "En cours"
+
+#: includes/class-zd-hub-fields.php:41
+msgid "Completed"
+msgstr "Terminé"
+
+#: includes/class-zd-hub-fields.php:55
+msgid "Donor"
+msgstr "Bailleur"
+
+#: includes/class-zd-hub-fields.php:56
+msgid "International partner"
+msgstr "Partenaire international"
+
+#: includes/class-zd-hub-fields.php:57
+msgid "Local partner"
+msgstr "Partenaire local"
+
+#: includes/class-zd-hub-fields.php:58
+msgid "Research and training"
+msgstr "Recherche et formation"
+
+#: includes/class-zd-hub-fields.php:91
+msgid "Project code"
+msgstr "Code du projet"
+
+#: includes/class-zd-hub-fields.php:93
+msgid "Component carried by the organisation"
+msgstr "Volet porté par l'organisation"
+
+#: includes/class-zd-hub-fields.php:94
+msgid "Start date"
+msgstr "Date de début"
+
+#: includes/class-zd-hub-fields.php:95
+msgid "End date (planned)"
+msgstr "Date de fin (prévue)"
+
+#: includes/class-zd-hub-fields.php:96
+msgid "Project team (free text, kept from v1)"
+msgstr "Équipe du projet (texte libre, hérité de la v1)"
+
+#: includes/class-zd-hub-fields.php:98
+msgid "Number of beneficiaries"
+msgstr "Nombre de bénéficiaires"
+
+#: includes/class-zd-hub-fields.php:99
+msgid "Budget"
+msgstr "Budget"
+
+#: includes/class-zd-hub-fields.php:100
+msgid "Currency"
+msgstr "Devise"
+
+#: includes/class-zd-hub-fields.php:101
+#, php-format
+msgid "Progress (%)"
+msgstr "Avancement (%)"
+
+#: includes/class-zd-hub-fields.php:102
+msgid "Progress measured on"
+msgstr "Avancement mesuré le"
+
+#: includes/class-zd-hub-fields.php:102
+msgid "Progress is only displayed when it is dated."
+msgstr "L'avancement n'est affiché que s'il est daté."
+
+#: includes/class-zd-hub-fields.php:103
+msgid "Source of the figures"
+msgstr "Source des chiffres"
+
+#: includes/class-zd-hub-fields.php:103
+msgid "e.g. Baseline survey, March 2026"
+msgstr "ex. Enquête de base, mars 2026"
+
+#: includes/class-zd-hub-fields.php:103
+msgid "Required when beneficiaries or budget are filled in. Figures without a source are not displayed."
+msgstr "Obligatoire si les bénéficiaires ou le budget sont renseignés. Les chiffres sans source ne sont pas affichés."
+
+#: includes/class-zd-hub-fields.php:105 templates/single-project.php:76
+msgid "Donors"
+msgstr "Bailleurs"
+
+#: includes/class-zd-hub-fields.php:106 templates/single-project.php:80
+msgid "Lead partner"
+msgstr "Chef de file"
+
+#: includes/class-zd-hub-fields.php:107 templates/single-project.php:84
+msgid "Local partners"
+msgstr "Partenaires locaux"
+
+#: includes/class-zd-hub-fields.php:109 includes/class-zd-hub-fields.php:165
+msgid "Location"
+msgstr "Localisation"
+
+#: includes/class-zd-hub-fields.php:109
+msgid "e.g. Mahagi, Ituri"
+msgstr "ex. Mahagi, Ituri"
+
+#: includes/class-zd-hub-fields.php:110
+msgid "Health zones (one per line)"
+msgstr "Zones de santé (une par ligne)"
+
+#: includes/class-zd-hub-fields.php:111
+msgid "Latitude"
+msgstr "Latitude"
+
+#: includes/class-zd-hub-fields.php:112
+msgid "Longitude"
+msgstr "Longitude"
+
+#: includes/class-zd-hub-fields.php:114 templates/single-project.php:95
+msgid "Photos"
+msgstr "Photos"
+
+#: includes/class-zd-hub-fields.php:117
+msgid "Report date"
+msgstr "Date du rapport"
+
+#: includes/class-zd-hub-fields.php:118 includes/class-zd-hub-render.php:195
+msgid "Year"
+msgstr "Année"
+
+#: includes/class-zd-hub-fields.php:119
+msgid "Short summary"
+msgstr "Résumé court"
+
+#: includes/class-zd-hub-fields.php:120
+msgid "File from the media library"
+msgstr "Fichier de la médiathèque"
+
+#: includes/class-zd-hub-fields.php:121
+msgid "Or external file URL"
+msgstr "Ou adresse d'un fichier externe"
+
+#: includes/class-zd-hub-fields.php:122
+msgid "Languages available"
+msgstr "Langues disponibles"
+
+#: includes/class-zd-hub-fields.php:123
+msgid "Related project"
+msgstr "Projet lié"
+
+#: includes/class-zd-hub-fields.php:126 includes/class-zd-hub-render.php:258 widgets/class-zd-hub-widgets.php:145 assets/js/blocks-editor.js:93
+msgid "Partner type"
+msgstr "Type de partenaire"
+
+#: includes/class-zd-hub-fields.php:127
+msgid "Website"
+msgstr "Site web"
+
+#: includes/class-zd-hub-fields.php:128
+msgid "Related projects"
+msgstr "Projets liés"
+
+#: includes/class-zd-hub-fields.php:129
+msgid "The partner agreed to the publication of its logo"
+msgstr "Le partenaire a accepté la publication de son logo"
+
+#: includes/class-zd-hub-fields.php:129
+msgid "The logo (featured image) is only displayed when this box is ticked."
+msgstr "Le logo (image mise en avant) n'est affiché que si cette case est cochée."
+
+#: includes/class-zd-hub-fields.php:132
+msgid "Position"
+msgstr "Fonction"
+
+#: includes/class-zd-hub-fields.php:133
+msgid "Email"
+msgstr "E-mail"
+
+#: includes/class-zd-hub-fields.php:134
+msgid "Phone"
+msgstr "Téléphone"
+
+#: includes/class-zd-hub-fields.php:135
+msgid "Display order"
+msgstr "Ordre d'affichage"
+
+#: includes/class-zd-hub-fields.php:136
+msgid "This person agreed to the publication of their photo and contact details"
+msgstr "Cette personne a accepté la publication de sa photo et de ses coordonnées"
+
+#: includes/class-zd-hub-fields.php:136
+msgid "Without consent the profile is not displayed on the public site."
+msgstr "Sans accord, la fiche n'est pas affichée sur le site public."
+
+#: includes/class-zd-hub-fields.php:162
+msgid "Project details"
+msgstr "Détails du projet"
+
+#: includes/class-zd-hub-fields.php:163
+msgid "Figures and source"
+msgstr "Chiffres et source"
+
+#: includes/class-zd-hub-fields.php:164
+msgid "Donors and partners"
+msgstr "Bailleurs et partenaires"
+
+#: includes/class-zd-hub-fields.php:166
+msgid "Photo gallery"
+msgstr "Galerie de photos"
+
+#: includes/class-zd-hub-fields.php:168
+msgid "Report details"
+msgstr "Détails du rapport"
+
+#: includes/class-zd-hub-fields.php:169
+msgid "Partner details"
+msgstr "Détails du partenaire"
+
+#: includes/class-zd-hub-fields.php:170
+msgid "Team member details"
+msgstr "Détails du membre"
+
+#: includes/class-zd-hub-install.php:97
+msgid "Management"
+msgstr "Direction"
+
+#: includes/class-zd-hub-install.php:98
+msgid "Programmes"
+msgstr "Programmes"
+
+#: includes/class-zd-hub-install.php:99
+msgid "Administration and logistics"
+msgstr "Administration et logistique"
+
+#: includes/class-zd-hub-install.php:124
+msgid "Annual report"
+msgstr "Rapport annuel"
+
+#: includes/class-zd-hub-install.php:124
+msgid "Yearly activity report"
+msgstr "Rapport d'activités annuel"
+
+#: includes/class-zd-hub-install.php:125
+msgid "Project evaluation"
+msgstr "Évaluation de projet"
+
+#: includes/class-zd-hub-install.php:125
+msgid "Detailed evaluation of one project"
+msgstr "Évaluation détaillée d'un projet"
+
+#: includes/class-zd-hub-install.php:126
+msgid "Financial report"
+msgstr "Rapport financier"
+
+#: includes/class-zd-hub-install.php:126
+msgid "Use of funds"
+msgstr "Utilisation des fonds"
+
+#: includes/class-zd-hub-install.php:127
+msgid "Impact study"
+msgstr "Étude d'impact"
+
+#: includes/class-zd-hub-install.php:127
+msgid "Assessment of the impact of projects in the field"
+msgstr "Évaluation de l'impact des projets sur le terrain"
+
+#: includes/class-zd-hub-render.php:110 widgets/class-zd-hub-widgets.php:32 widgets/class-zd-hub-widgets.php:109 assets/js/blocks-editor.js:69 assets/js/blocks-editor.js:107
+msgid "Domain"
+msgstr "Domaine"
+
+#: includes/class-zd-hub-render.php:198 widgets/class-zd-hub-widgets.php:72 assets/js/blocks-editor.js:87
+msgid "Type"
+msgstr "Type"
+
+#: includes/class-zd-hub-render.php:244
+msgid "Other partners"
+msgstr "Autres partenaires"
+
+#: includes/class-zd-hub-render.php:324 widgets/class-zd-hub-widgets.php:178 assets/js/blocks-editor.js:99
+msgid "Unit"
+msgstr "Pôle"
+
+#: includes/class-zd-hub-render.php:398 widgets/class-zd-hub-widget-base.php:26 widgets/class-zd-hub-widgets.php:31 widgets/class-zd-hub-widgets.php:108 widgets/class-zd-hub-widgets.php:145 assets/js/blocks-editor.js:68
+msgid "All"
+msgstr "Tous"
+
+#: includes/class-zd-hub-term-meta.php:32 includes/class-zd-hub-term-meta.php:162
+msgid "Order"
+msgstr "Ordre"
+
+#: includes/class-zd-hub-term-meta.php:33
+msgid "Lead paragraph"
+msgstr "Chapeau"
+
+#: includes/class-zd-hub-term-meta.php:34
+msgid "Image"
+msgstr "Image"
+
+#: includes/class-zd-hub-term-meta.php:35
+msgid "What we do (one item per line)"
+msgstr "Ce que nous faisons (un élément par ligne)"
+
+#: includes/class-zd-hub-term-meta.php:124
+msgid "Choose an image"
+msgstr "Choisir une image"
+
+#: includes/functions.php:159
+msgid "beneficiaries"
+msgstr "bénéficiaires"
+
+#: includes/functions.php:169
+msgid "budget"
+msgstr "budget"
+
+#. translators: %s: number of months
+#: includes/functions.php:181
+#, php-format
+msgid "%s month"
+msgid_plural "%s months"
+msgstr[0] "%s mois"
+msgstr[1] "%s mois"
+
+#: includes/functions.php:182
+msgid "duration"
+msgstr "durée"
+
+#: includes/functions.php:193
+msgid "progress"
+msgstr "avancement"
+
+#. translators: %s: date
+#: includes/functions.php:195
+#, php-format
+msgid "as of %s"
+msgstr "au %s"
+
+#: includes/functions.php:229
+msgid "File"
+msgstr "Fichier"
+
+#: templates/blocks/map.php:18
+msgid "Map of projects"
+msgstr "Carte des projets"
+
+#: templates/blocks/map.php:19
+msgid "The map needs JavaScript. The projects are also listed on this page."
+msgstr "La carte nécessite JavaScript. Les projets sont aussi listés sur cette page."
+
+#. translators: %d: number of projects on the map
+#: templates/blocks/map.php:24
+#, php-format
+msgid "%d project located"
+msgid_plural "%d projects located"
+msgstr[0] "%d projet localisé"
+msgstr[1] "%d projets localisés"
+
+#: templates/blocks/partners.php:12
+msgid "No partners to show yet."
+msgstr "Aucun partenaire à afficher pour l'instant."
+
+#: templates/blocks/projects.php:13
+msgid "No projects to show yet."
+msgstr "Aucun projet à afficher pour l'instant."
+
+#: templates/blocks/reports.php:12
+msgid "No documents published yet."
+msgstr "Aucun document publié pour l'instant."
+
+#. translators: %s: partner name
+#: templates/parts/partner-card.php:20
+#, php-format
+msgid "Logo of %s"
+msgstr "Logo de %s"
+
+#: templates/parts/project-card.php:46
+msgid "Progress"
+msgstr "Avancement"
+
+#. translators: 1: percentage, 2: date
+#: templates/parts/project-card.php:52
+#, php-format
+msgid "%1$s %% as of %2$s"
+msgstr "%1$s %% au %2$s"
+
+#. translators: 1: document title, 2: format and size
+#: templates/parts/report-item.php:36
+#, php-format
+msgid "Download %1$s (%2$s)"
+msgstr "Télécharger %1$s (%2$s)"
+
+#: templates/parts/report-item.php:37 templates/single-report.php:37
+msgid "Download"
+msgstr "Télécharger"
+
+#: templates/single-project.php:88
+msgid "Health zones"
+msgstr "Zones de santé"
+
+#: templates/single-project.php:110
+msgid "Documents"
+msgstr "Documents"
+
+#: templates/single-report.php:42
+msgid "Project:"
+msgstr "Projet :"
+
+#: templates/taxonomy-domain.php:49
+msgid "What we do"
+msgstr "Ce que nous faisons"
+
+#: templates/taxonomy-domain.php:65
+msgid "News"
+msgstr "Actualités"
+
+#: widgets/class-zd-hub-widget-base.php:58 assets/js/blocks-editor.js:39
+msgid "Show filters"
+msgstr "Afficher les filtres"
+
+#: widgets/class-zd-hub-widget-base.php:73 widgets/class-zd-hub-widgets.php:111
+msgid "Colours"
+msgstr "Couleurs"
+
+#: widgets/class-zd-hub-widget-base.php:78
+msgid "Accent (links, buttons)"
+msgstr "Accent (liens, boutons)"
+
+#: widgets/class-zd-hub-widget-base.php:79
+msgid "Text"
+msgstr "Texte"
+
+#: widgets/class-zd-hub-widget-base.php:80
+msgid "Secondary text"
+msgstr "Texte secondaire"
+
+#: widgets/class-zd-hub-widget-base.php:81
+msgid "Borders"
+msgstr "Bordures"
+
+#: widgets/class-zd-hub-widget-base.php:82
+msgid "Background of figures"
+msgstr "Fond des chiffres"
+
+#: widgets/class-zd-hub-widgets.php:30 assets/js/blocks-editor.js:67
+msgid "Number of projects"
+msgstr "Nombre de projets"
+
+#: widgets/class-zd-hub-widgets.php:71 assets/js/blocks-editor.js:86
+msgid "Number of documents"
+msgstr "Nombre de documents"
+
+#: widgets/class-zd-hub-widgets.php:97
+msgid "Projects map"
+msgstr "Carte des projets"
+
+#: widgets/class-zd-hub-widgets.php:105
+msgid "Map"
+msgstr "Carte"
+
+#: widgets/class-zd-hub-widgets.php:106 assets/js/blocks-editor.js:105
+msgid "Height (px)"
+msgstr "Hauteur (px)"
+
+#: widgets/class-zd-hub-widgets.php:107
+msgid "Zoom (0 = automatic)"
+msgstr "Zoom (0 = automatique)"
+
+#: widgets/class-zd-hub-widgets.php:112
+msgid "Markers"
+msgstr "Marqueurs"
+
+#: assets/js/admin.js:42
+msgid "Select photos"
+msgstr "Sélectionner des photos"
+
+#: assets/js/admin.js:42
+msgid "Select a file"
+msgstr "Sélectionner un fichier"
+
+#: assets/js/admin.js:43
+msgid "Use"
+msgstr "Utiliser"
+
+#: assets/js/blocks-editor.js:77
+msgid "Project ID (empty = current project)"
+msgstr "ID du projet (vide = projet affiché)"
+
+#: assets/js/blocks-editor.js:122
+msgid "Settings"
+msgstr "Réglages"
+
+#: assets/js/blocks-editor.js:128
+msgid "Nothing to display yet"
+msgstr "Rien à afficher pour l'instant"
+
+#: assets/js/blocks-editor.js:129
+msgid "This block shows content once it has been published (and, for the team, once consent is given)."
+msgstr "Ce bloc affiche le contenu une fois publié (et, pour l'équipe, une fois l'accord donné)."
+
+#. translators: %d: number of results
+#: assets/js/zd-filters.js:39
+#, javascript-format
+msgid "%d result"
+msgid_plural "%d results"
+msgstr[0] "%d résultat"
+msgstr[1] "%d résultats"
+
+#: blocks/map/block.json
+msgctxt "block title"
+msgid "Projects map"
+msgstr "Carte des projets"
+
+#: blocks/map/block.json
+msgctxt "block description"
+msgid "Map of located projects, loaded only when it scrolls into view."
+msgstr "Carte des projets localisés, chargée seulement quand elle apparaît à l'écran."
+
+#: blocks/partners/block.json
+msgctxt "block title"
+msgid "Partners"
+msgstr "Partenaires"
+
+#: blocks/partners/block.json
+msgctxt "block description"
+msgid "Partners grouped by type. Logos only appear with the partner's consent."
+msgstr "Partenaires groupés par type. Les logos n'apparaissent qu'avec l'accord du partenaire."
+
+#: blocks/project-facts/block.json
+msgctxt "block title"
+msgid "Project figures"
+msgstr "Chiffres du projet"
+
+#: blocks/project-facts/block.json
+msgctxt "block description"
+msgid "Figures of a project, each with its source line (place · year · source)."
+msgstr "Chiffres d'un projet, chacun avec sa ligne de source (lieu · année · source)."
+
+#: blocks/projects/block.json
+msgctxt "block title"
+msgid "Projects"
+msgstr "Projets"
+
+#: blocks/projects/block.json
+msgctxt "block description"
+msgid "Grid of project cards with status, domain and region filters."
+msgstr "Grille de fiches projet avec filtres par statut, domaine et région."
+
+#: blocks/reports/block.json
+msgctxt "block title"
+msgid "Reports"
+msgstr "Rapports"
+
+#: blocks/reports/block.json
+msgctxt "block description"
+msgid "List of documents with format, size and languages, filterable by year and type."
+msgstr "Liste de documents avec format, taille et langues, filtrable par année et type."
+
+#: blocks/team/block.json
+msgctxt "block title"
+msgid "Team"
+msgstr "Équipe"
+
+#: blocks/team/block.json
+msgctxt "block description"
+msgid "Team members grouped by unit. Only members who consented are shown."
+msgstr "Membres de l'équipe groupés par pôle. Seuls les membres ayant donné leur accord sont affichés."
+
+#. Plugin Name of the plugin
+#: zd-humanitarian-hub.php
+msgid "ZD Humanitarian Hub"
+msgstr "ZD Humanitarian Hub"
+
+#. Description of the plugin
+#: zd-humanitarian-hub.php
+msgid "Projects, reports, partners, team and intervention domains for humanitarian NGOs. Dynamic blocks, overridable templates, optional Elementor widgets."
+msgstr "Projets, rapports, partenaires, équipe et domaines d'intervention pour les ONG humanitaires. Blocs dynamiques, gabarits surchargeables, widgets Elementor facultatifs."

@@ -34,3 +34,14 @@
 *.zip binary
 *.tar binary
 *.gz binary
+
+# Translations
+*.mo binary
+*.po text eol=lf
+*.pot text eol=lf
+
+# Not shipped in release archives
+/tools export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/composer.json export-ignore
