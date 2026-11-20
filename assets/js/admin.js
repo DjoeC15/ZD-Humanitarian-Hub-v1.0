@@ -1,79 +1,85 @@
 /**
- * ZD Humanitarian Hub - Admin JavaScript
+ * ZD Humanitarian Hub: media pickers in meta boxes and term screens.
+ * No jQuery dependency for our own code; wp.media is the core media modal.
  */
+( function () {
+	'use strict';
 
-jQuery(document).ready(function($) {
-    // Gallery media uploader
-    let mediaFrame;
-    let selectedImages = [];
+	var __ = window.wp && wp.i18n ? wp.i18n.__ : function ( s ) { return s; };
 
-    $('#zd_humanitarian_gallery_btn').on('click', function(e) {
-        e.preventDefault();
+	function setup( wrap ) {
+		var input = wrap.querySelector( 'input[type="hidden"]' );
+		var pick = wrap.querySelector( '.zd-hub-media__pick' );
+		var clear = wrap.querySelector( '.zd-hub-media__clear' );
+		var multiple = wrap.getAttribute( 'data-multiple' ) === '1';
+		var images = wrap.getAttribute( 'data-images' ) === '1' || multiple;
+		var frame;
 
-        // Create media frame
-        mediaFrame = wp.media({
-            title: 'Sélectionner les photos du projet',
-            button: {
-                text: 'Ajouter les photos'
-            },
-            multiple: true,
-            library: {
-                type: 'image'
-            }
-        });
+		function render( items ) {
+			var gallery = wrap.querySelector( '.zd-hub-gallery' );
+			var name = wrap.querySelector( '.zd-hub-media__name' );
+			if ( gallery ) {
+				gallery.textContent = '';
+				items.forEach( function ( a ) {
+					var img = document.createElement( 'img' );
+					var size = a.sizes && a.sizes.thumbnail ? a.sizes.thumbnail : a;
+					img.src = size.url;
+					img.alt = a.alt || '';
+					img.width = 60;
+					img.height = 60;
+					gallery.appendChild( img );
+				} );
+			}
+			if ( name ) {
+				name.textContent = items.length ? ( items[ 0 ].filename || items[ 0 ].title || '' ) : '';
+			}
+		}
 
-        // Handle selection
-        mediaFrame.on('select', function() {
-            const selection = mediaFrame.state().get('selection');
-            const imageIds = [];
+		pick.addEventListener( 'click', function ( e ) {
+			e.preventDefault();
+			if ( ! frame ) {
+				var opts = {
+					title: multiple ? __( 'Select photos', 'zd-humanitarian-hub' ) : __( 'Select a file', 'zd-humanitarian-hub' ),
+					button: { text: __( 'Use', 'zd-humanitarian-hub' ) },
+					multiple: multiple ? 'add' : false
+				};
+				if ( images ) {
+					opts.library = { type: 'image' };
+				}
+				frame = wp.media( opts );
+				frame.on( 'open', function () {
+					var sel = frame.state().get( 'selection' );
+					input.value.split( ',' ).filter( Boolean ).forEach( function ( id ) {
+						var att = wp.media.attachment( id );
+						att.fetch();
+						sel.add( att );
+					} );
+				} );
+				frame.on( 'select', function () {
+					var items = frame.state().get( 'selection' ).toJSON();
+					input.value = items.map( function ( a ) { return a.id; } ).join( ',' );
+					render( items );
+				} );
+			}
+			frame.open();
+		} );
 
-            selection.each(function(attachment) {
-                imageIds.push(attachment.id);
-            });
+		if ( clear ) {
+			clear.addEventListener( 'click', function ( e ) {
+				e.preventDefault();
+				input.value = '';
+				render( [] );
+			} );
+		}
+	}
 
-            // Save to input
-            const existingIds = $('#zd_humanitarian_gallery').val().split(',').filter(id => id);
-            const allIds = [...existingIds, ...imageIds];
-            $('#zd_humanitarian_gallery').val(allIds.join(','));
+	function boot() {
+		Array.prototype.forEach.call( document.querySelectorAll( '.zd-hub-media' ), setup );
+	}
 
-            // Update preview
-            updateGalleryPreview();
-        });
-
-        mediaFrame.open();
-    });
-
-    // Remove image from gallery
-    $(document).on('click', '.remove-gallery-item', function(e) {
-        e.preventDefault();
-        const imageId = $(this).data('id');
-        const currentIds = $('#zd_humanitarian_gallery').val().split(',').filter(id => id && id != imageId);
-        $('#zd_humanitarian_gallery').val(currentIds.join(','));
-        updateGalleryPreview();
-    });
-
-    function updateGalleryPreview() {
-        const imageIds = $('#zd_humanitarian_gallery').val().split(',').filter(id => id);
-        const preview = $('#zd_humanitarian_gallery_preview');
-        preview.empty();
-
-        imageIds.forEach(function(imageId) {
-            if (imageId) {
-                $.post(ajaxurl, {
-                    action: 'zd_humanitarian_get_image_thumb',
-                    image_id: imageId
-                }, function(response) {
-                    if (response.success) {
-                        const html = '<div style="position: relative; width: 100px; height: 100px;"><img src="' + response.thumb + '" style="max-width: 100%; height: auto;" /><span class="remove-gallery-item dashicons dashicons-trash" data-id="' + imageId + '" style="cursor: pointer; position: absolute; top: 0; right: 0; background: #f00; color: #fff; border-radius: 2px;"></span></div>';
-                        preview.append(html);
-                    }
-                });
-            }
-        });
-    }
-
-    // Initialize on page load
-    if ($('#zd_humanitarian_gallery').val()) {
-        updateGalleryPreview();
-    }
-});
+	if ( document.readyState === 'loading' ) {
+		document.addEventListener( 'DOMContentLoaded', boot );
+	} else {
+		boot();
+	}
+}() );
