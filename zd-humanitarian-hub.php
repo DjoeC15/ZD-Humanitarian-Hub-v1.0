@@ -1,118 +1,75 @@
 <?php
 /**
- * Plugin Name: ZD Humanitarian Hub
- * Description: Gestion et affichage des projets humanitaires et rapports d'impact pour ONG. CPT + widgets Elementor 100% customisables.
- * Version: 1.0
- * Author: JID Technology
- * Requires Plugins: elementor
- * Text Domain: zd-humanitarian-hub
- * Domain Path: /languages
+ * Plugin Name:       ZD Humanitarian Hub
+ * Plugin URI:        https://github.com/DjoeC15/ZD-Humanitarian-Hub-v1.0
+ * Description:       Projects, reports, partners, team and intervention domains for humanitarian NGOs. Dynamic blocks, overridable templates, optional Elementor widgets.
+ * Version:           2.0.0
+ * Requires at least: 6.4
+ * Requires PHP:      7.4
+ * Author:            JID Technology
+ * Author URI:        https://jidtech.tech
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       zd-humanitarian-hub
+ * Domain Path:       /languages
+ *
+ * @package ZD_Humanitarian_Hub
  */
 
-if (!defined('ABSPATH')) exit;
-
-define('ZD_HUMANITARIAN_VERSION', '1.0');
-define('ZD_HUMANITARIAN_PATH', plugin_dir_path(__FILE__));
-define('ZD_HUMANITARIAN_URL', plugin_dir_url(__FILE__));
-
-/**
- * Charge les fichiers du plugin
- */
-require_once ZD_HUMANITARIAN_PATH . 'includes/class-zd-humanitarian-cpt.php';
-require_once ZD_HUMANITARIAN_PATH . 'includes/class-zd-humanitarian-meta.php';
-require_once ZD_HUMANITARIAN_PATH . 'includes/class-zd-humanitarian-default-terms.php';
-
-/**
- * Initialise les classes principales
- */
-add_action('plugins_loaded', function() {
-    new ZD_Humanitarian_CPT();
-    new ZD_Humanitarian_Meta();
-    new ZD_Humanitarian_Default_Terms();
-});
-
-/**
- * Active le plugin : crée les catégories et régions par défaut
- */
-register_activation_hook(__FILE__, function() {
-    // Enregistre les CPT et taxonomies pour pouvoir créer les termes
-    (new ZD_Humanitarian_CPT())->register_post_types();
-    (new ZD_Humanitarian_CPT())->register_taxonomies();
-    (new ZD_Humanitarian_Default_Terms())->create_default_terms();
-
-    // Vide les permaliens
-    flush_rewrite_rules();
-});
-
-register_deactivation_hook(__FILE__, function() {
-    flush_rewrite_rules();
-});
-
-/**
- * Vérifie qu'Elementor est actif
- */
-function zd_humanitarian_check_elementor() {
-    if (!did_action('elementor/loaded')) {
-        add_action('admin_notices', function() {
-            echo '<div class="notice notice-warning"><p><strong>ZD Humanitarian Hub</strong> nécessite Elementor pour les widgets. Les CPT "Projets" et "Rapports" restent fonctionnels sans Elementor.</p></div>';
-        });
-        return false;
-    }
-    return true;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
-/**
- * Enregistre les widgets Elementor
- */
-function zd_humanitarian_register_widgets($widgets_manager) {
-    require_once ZD_HUMANITARIAN_PATH . 'widgets/class-zd-projects-list-widget.php';
-    require_once ZD_HUMANITARIAN_PATH . 'widgets/class-zd-reports-grid-widget.php';
-    require_once ZD_HUMANITARIAN_PATH . 'widgets/class-zd-projects-map-widget.php';
-    
-    $widgets_manager->register(new \ZD_Projects_List_Widget());
-    $widgets_manager->register(new \ZD_Reports_Grid_Widget());
-    $widgets_manager->register(new \ZD_Projects_Map_Widget());
-}
+define( 'ZD_HUB_VERSION', '2.0.0' );
+define( 'ZD_HUB_DB_VERSION', 2 );
+define( 'ZD_HUB_FILE', __FILE__ );
+define( 'ZD_HUB_PATH', plugin_dir_path( __FILE__ ) );
+define( 'ZD_HUB_URL', plugin_dir_url( __FILE__ ) );
 
-/**
- * Catégorie Elementor partagée avec ZD Audio Player
- */
-function zd_humanitarian_register_category($elements_manager) {
-    $elements_manager->add_category(
-        'zd-podcast',
-        [
-            'title' => 'Zoom Est — Podcasts',
-            'icon'  => 'fa fa-microphone',
-        ]
-    );
-}
+// v1 constants kept for third-party code that used them.
+define( 'ZD_HUMANITARIAN_VERSION', ZD_HUB_VERSION );
+define( 'ZD_HUMANITARIAN_PATH', ZD_HUB_PATH );
+define( 'ZD_HUMANITARIAN_URL', ZD_HUB_URL );
 
-add_action('plugins_loaded', function() {
-    if (!zd_humanitarian_check_elementor()) return;
+require_once ZD_HUB_PATH . 'includes/functions.php';
+require_once ZD_HUB_PATH . 'includes/class-zd-hub-fields.php';
+require_once ZD_HUB_PATH . 'includes/class-zd-hub-content-types.php';
+require_once ZD_HUB_PATH . 'includes/class-zd-hub-meta.php';
+require_once ZD_HUB_PATH . 'includes/class-zd-hub-admin.php';
+require_once ZD_HUB_PATH . 'includes/class-zd-hub-term-meta.php';
+require_once ZD_HUB_PATH . 'includes/class-zd-hub-templates.php';
+require_once ZD_HUB_PATH . 'includes/class-zd-hub-render.php';
+require_once ZD_HUB_PATH . 'includes/class-zd-hub-blocks.php';
+require_once ZD_HUB_PATH . 'includes/class-zd-hub-assets.php';
+require_once ZD_HUB_PATH . 'includes/class-zd-hub-polylang.php';
+require_once ZD_HUB_PATH . 'includes/class-zd-hub-install.php';
+require_once ZD_HUB_PATH . 'includes/class-zd-hub-elementor.php';
 
-    add_action('elementor/widgets/register', 'zd_humanitarian_register_widgets');
-    add_action('elementor/elements/categories_registered', 'zd_humanitarian_register_category');
-}, 20); // Priorité 20 pour passer après l'init du CPT
+add_action(
+	'plugins_loaded',
+	static function () {
+		ZD_Hub_Content_Types::init();
+		ZD_Hub_Meta::init();
+		ZD_Hub_Term_Meta::init();
+		ZD_Hub_Templates::init();
+		ZD_Hub_Blocks::init();
+		ZD_Hub_Assets::init();
+		ZD_Hub_Polylang::init();
+		ZD_Hub_Install::init();
+		ZD_Hub_Elementor::init();
+		if ( is_admin() ) {
+			ZD_Hub_Admin::init();
+		}
+	}
+);
 
-/**
- * Charge les assets (CSS/JS)
- */
-add_action('wp_enqueue_scripts', function() {
-    // Leaflet CSS/JS pour la carte interactive
-    wp_enqueue_style('leaflet-css', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', [], '1.9.4');
-    wp_enqueue_script('leaflet-js', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', [], '1.9.4', true);
-    
-    // CSS widgets customisables
-    wp_enqueue_style('zd-humanitarian-widgets', ZD_HUMANITARIAN_URL . 'assets/css/widgets.css', [], ZD_HUMANITARIAN_VERSION);
-    
-    // JS pour la carte
-    wp_enqueue_script('zd-humanitarian-map', ZD_HUMANITARIAN_URL . 'assets/js/projects-map.js', ['leaflet-js'], ZD_HUMANITARIAN_VERSION, true);
-});
+add_action(
+	'init',
+	static function () {
+		load_plugin_textdomain( 'zd-humanitarian-hub', false, dirname( plugin_basename( ZD_HUB_FILE ) ) . '/languages' );
+	},
+	1
+);
 
-/**
- * Charge les assets dans l'éditeur Elementor
- */
-add_action('elementor/editor/before_enqueue_scripts', function() {
-    wp_enqueue_style('leaflet-css', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', [], '1.9.4');
-    wp_enqueue_script('leaflet-js', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', [], '1.9.4', true);
-});
+register_activation_hook( __FILE__, array( 'ZD_Hub_Install', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'ZD_Hub_Install', 'deactivate' ) );

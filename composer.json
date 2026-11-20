@@ -1,12 +1,13 @@
 {
   "name": "jid-technology/zd-humanitarian-hub",
-  "description": "Gestion et affichage des projets humanitaires et rapports d'impact pour ONG",
+  "description": "Projects, reports, partners, team and intervention domains for humanitarian NGOs (WordPress plugin).",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
+  "version": "2.0.0",
   "authors": [
     {
       "name": "JID Technology",
-      "email": "contact@jidtech.com"
+      "homepage": "https://jidtech.tech"
     }
   ],
   "require": {
@@ -16,13 +17,14 @@
     "wordpress",
     "plugin",
     "humanitarian",
+    "ngo",
     "projects",
     "reports",
-    "ong",
+    "gutenberg",
     "elementor"
   ],
   "support": {
-    "issues": "https://github.com/JIDTechnology/zd-humanitarian-hub/issues",
-    "source": "https://github.com/JIDTechnology/zd-humanitarian-hub"
+    "issues": "https://github.com/DjoeC15/ZD-Humanitarian-Hub-v1.0/issues",
+    "source": "https://github.com/DjoeC15/ZD-Humanitarian-Hub-v1.0"
   }
 }
