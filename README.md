@@ -1,338 +1,127 @@
 # ZD Humanitarian Hub
 
-> Gestion et affichage des projets humanitaires et rapports d'impact pour ONG. CPT + widgets Elementor 100% customisables.
+Plugin WordPress de JID Technology pour les ONG : projets, rapports, partenaires, équipe et domaines d'intervention. Il porte **la structure et le balisage** ; **l'apparence reste dans le thème** de chaque organisation.
 
-![Version](https://img.shields.io/badge/version-1.0-E67E22)
-![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-blue)
-![Elementor](https://img.shields.io/badge/Elementor-3.0%2B-2E7D32)
-![License](https://img.shields.io/badge/license-GPL--2.0-green)
+- Version 2.0.0 · WordPress 6.4+ · PHP 7.4+ · Licence GPL-2.0-or-later
+- Elementor **facultatif** · compatible **Polylang** · traduit en **français** et **allemand** (textes source en anglais)
 
----
+## Installation
 
-## 📖 Table des matières
+1. Copier le dossier `zd-humanitarian-hub` dans `wp-content/plugins/` et activer le plugin.
+2. Les menus **Projets**, **Rapports**, **Partenaires** et **Équipe** apparaissent dans l'administration.
+3. Les permaliens sont régénérés automatiquement. Archives : `/projets/`, `/rapports/` ; domaines : `/domaines/<domaine>/`.
 
-- [Présentation](#-présentation)
-- [Prérequis](#-prérequis)
-- [Installation](#-installation)
-- [Utilisation](#-utilisation)
-- [Taxonomies par défaut](#-taxonomies-par-défaut)
-- [Métadonnées des projets](#-métadonnées-des-projets)
-- [Métadonnées des rapports](#-métadonnées-des-rapports)
-- [Widgets Elementor](#-widgets-elementor)
-- [Structure du plugin](#-structure-du-plugin)
-- [Pour les développeurs](#-pour-les-développeurs)
-- [FAQ](#-faq)
-- [Licence & crédits](#-licence--crédits)
+Aucune dépendance externe : Leaflet est inclus dans `assets/vendor/leaflet/`.
 
----
+## Contenus
 
-## 🎯 Présentation
+| Type | Identifiant | Points clés |
+|---|---|---|
+| Projet | `humanitarian_project` | statut, code, dates, bénéficiaires, budget, **source des chiffres**, avancement **daté**, bailleurs, chef de file, partenaires locaux, zones de santé, GPS, galerie |
+| Rapport | `humanitarian_report` | date, année, résumé, fichier de la médiathèque ou URL, langues, projet lié |
+| Partenaire | `zd_partner` | type, site web, projets liés, logo (image mise en avant) **affiché seulement avec l'accord du partenaire** |
+| Membre de l'équipe | `zd_team_member` | fonction, e-mail, téléphone, ordre, pôle ; **fiche publiée seulement avec le consentement de la personne** |
 
-**ZD Humanitarian Hub** est un plugin WordPress sur mesure développé pour les ONG gestion de projets humanitaires. Il permet de :
+Taxonomies : `zd_domain` (domaines : ordre, chapeau, image, « Ce que nous faisons »), `project_category`, `project_region`, `project_locality`, `report_category`, `zd_team_unit`.
 
-- ✅ **Créer et publier des projets humanitaires** avec interface admin simplifiée
-- ✅ **Localiser les projets sur une carte interactive** avec Leaflet (OpenStreetMap)
-- ✅ **Gérer les rapports d'impact** indépendants (annuels, globaux, sectoriels)
-- ✅ **Afficher les projets dans des grilles customisables** via 3 widgets Elementor
-- ✅ **Filtrer par catégorie, région, localité, statut** sur tous les widgets
-- ✅ **100% customizable** — couleurs, typo, espacement via Elementor
-- ✅ **Métadonnées avancées** — budget, bénéficiaires, durée, équipe, galerie photos, GPS
+Toutes les méta sont déclarées avec `register_post_meta` et visibles dans l'API REST. Clés : voir `includes/class-zd-hub-fields.php` (une seule définition par champ pour l'enregistrement, l'administration et le nettoyage).
 
----
+### Règles d'affichage
+- Bénéficiaires et budget : affichés **seulement si une source est renseignée** (ligne « lieu · année · source »).
+- Avancement : affiché **seulement s'il est daté**.
+- Statuts : texte + forme, jamais la couleur seule.
+- Filtre pour assouplir les deux premières règles : `add_filter( 'zd_hub_require_sources', '__return_false' );`
 
-## ✅ Prérequis
+## Affichage
 
-| Logiciel | Version minimale |
-|----------|------------------|
-| WordPress | 6.0+ |
-| PHP | 7.4+ |
-| Elementor (Free ou Pro) | 3.0+ (pour les widgets) |
+### Blocs (éditeur de blocs) et shortcodes
 
-> **Note** : les CPT et l'interface admin fonctionnent **sans Elementor**. Vous pouvez aussi accéder aux projets/rapports via l'URL `/projets/nom-projet/` et `/rapports/nom-rapport/`. Elementor n'est requis que pour les widgets de liste/grille/carte.
+| Bloc | Shortcode | Attributs |
+|---|---|---|
+| `zd/projects` | `[zd_projects]` | `number`, `status`, `domain`, `region`, `category`, `show_filters` |
+| `zd/project-facts` | `[zd_project_facts]` | `post_id` (projet affiché par défaut) |
+| `zd/reports` | `[zd_reports]` | `number`, `category`, `project`, `show_filters` |
+| `zd/partners` | `[zd_partners]` | `type`, `show_filters` |
+| `zd/team` | `[zd_team]` | `unit`, `show_filters` |
+| `zd/map` | `[zd_map]` | `height`, `status`, `domain`, `zoom` |
 
----
+Les filtres fonctionnent sans rechargement, au clavier, et restent masqués sans JavaScript (tout le contenu reste visible).
 
-## 🚀 Installation
+### Gabarits
+Fiche et archive des projets et des rapports, page de domaine. Ordre de priorité :
+1. le fichier standard du thème (`single-humanitarian_project.php`, `taxonomy-zd_domain.php`…) ;
+2. la surcharge du thème dans `zd-hub/` (`zd-hub/single-project.php`, `zd-hub/archive-project.php`, `zd-hub/single-report.php`, `zd-hub/archive-report.php`, `zd-hub/taxonomy-domain.php`) ;
+3. le fichier du plugin (`templates/`).
 
-### Méthode 1 : Upload du ZIP (recommandée)
+Chaque fragment est aussi surchargeable : `zd-hub/parts/project-card.php`, `project-facts.php`, `report-item.php`, `partner-card.php`, `team-card.php`, et `zd-hub/blocks/*.php`.
 
-1. Téléchargez `zd-humanitarian-hub.zip`
-2. **Extensions → Ajouter → Téléverser une extension**
-3. Sélectionnez le ZIP, cliquez sur **Installer maintenant**
-4. Cliquez sur **Activer l'extension**
+### Widgets Elementor
+Si Elementor est actif : Projets, Rapports, Carte des projets (noms v1 conservés), Partenaires, Équipe, dans la catégorie « Humanitarian Hub ». Les réglages de couleur alimentent les variables CSS.
 
-À l'activation, les **catégories, régions et termes par défaut** sont créés automatiquement.
+## Habillage par le thème
 
-### Méthode 2 : Installation manuelle
+La feuille `assets/css/zd-hub.css` ne contient aucune couleur de marque. Le thème définit les variables :
 
-1. Décompressez le ZIP
-2. Copiez `zd-humanitarian-hub/` dans `wp-content/plugins/`
-3. Activez l'extension dans l'admin WordPress
+```css
+:root {
+  --zd-text: #16181a;
+  --zd-muted: #5b6168;
+  --zd-accent: #1f5fb4;        /* liens, boutons */
+  --zd-accent-hover: #1a4f96;
+  --zd-bar: #357ed9;           /* barres d'avancement */
+  --zd-map-marker: #357ed9;
+  --zd-surface: #f4f3f0;
+  --zd-border: #e6e4df;
+  --zd-font-title: "IBM Plex Sans Condensed", sans-serif;
+  --zd-font-mono: "IBM Plex Mono", monospace;
+}
+```
 
-### Méthode 3 : Depuis Git
+ou désactive complètement la feuille : `add_filter( 'zd_hub_load_default_styles', '__return_false' );`
+
+Les styles et scripts ne sont chargés que sur les pages qui en ont besoin ; Leaflet n'est téléchargé que lorsque la carte apparaît à l'écran.
+
+## Traductions
+
+- Fichiers dans `languages/` : `zd-humanitarian-hub.pot`, `-fr_FR.po/.mo`, `-de_DE.po/.mo` et les JSON des scripts.
+- Après modification des textes du code :
 
 ```bash
-cd wp-content/plugins/
-git clone https://github.com/JIDTechnology/zd-humanitarian-hub.git
+php tools/i18n.php pot      # extraire les chaînes
+python tools/translations.py  # régénérer les .po FR/DE à partir du dictionnaire
+php tools/i18n.php build    # compiler .mo et JSON
+php tools/i18n.php check    # lister les chaînes non traduites
 ```
 
----
+Les traductions allemandes doivent être relues par une personne germanophone avant la mise en ligne.
 
-## 📝 Utilisation
+## Polylang
 
-### Créer un projet humanitaire
+Types de contenu et taxonomies traduisibles d'office. Les méta numériques, dates, fichiers et relations sont copiés et synchronisés entre traductions ; les textes (volet, lieu, source, fonction…) restent propres à chaque langue. Les relations pointent vers la traduction du partenaire ou du projet quand elle existe.
 
-1. Allez dans **Projets** (menu principal)
-2. Cliquez sur **Ajouter un projet**
-3. Remplissez :
-   - **Titre** — nom du projet
-   - **Description** — contenu riche (éditeur WordPress)
-   - **Image** — photo de couverture
-4. Dans le bloc **Détails du Projet** :
-   - Statut (Planifié / En cours / Terminé)
-   - Nombre de bénéficiaires
-   - Budget + devise
-   - Durée (dates début/fin)
-   - Progression (%)
-   - Équipe responsable
-5. Dans le bloc **Localisation & Impact** :
-   - Latitude/Longitude (pour la carte interactive)
-   - Description de localisation
-6. Dans le bloc **Galerie de photos** :
-   - Ajouter des photos du projet
-7. Classez le projet dans **Catégories**, **Régions**, **Localités**
-8. Publiez !
+## Filtres et actions
 
-### Créer un rapport d'impact
+`zd_hub_fields`, `zd_hub_project_statuses`, `zd_hub_partner_types`, `zd_hub_currencies`, `zd_hub_rewrite_slugs`, `zd_hub_domain_object_types`, `zd_hub_projects_query`, `zd_hub_reports_query`, `zd_hub_partners_query`, `zd_hub_team_query`, `zd_hub_map_query`, `zd_hub_project_facts`, `zd_hub_require_sources`, `zd_hub_member_is_public`, `zd_hub_partner_logo_allowed`, `zd_hub_locate_template`, `zd_hub_load_default_styles`, `zd_hub_map_tiles`, `zd_hub_default_regions`, `zd_hub_default_report_categories`, `zd_hub_default_project_categories`, `zd_hub_default_team_units`, `zd_hub_migrated`.
 
-1. Allez dans **Rapports**
-2. Cliquez sur **Ajouter un rapport**
-3. Remplissez :
-   - **Titre** — ex: "Rapport d'activités 2023"
-   - **Description** — contenu riche
-4. Dans le bloc **Détails du Rapport** :
-   - Date du rapport
-   - Année (pour filtrage)
-   - Résumé court
-   - URL du PDF (lien téléchargeable)
-5. Classez dans **Catégories de rapports**
-6. Publiez !
+Fonctions utiles dans un thème : `zd_hub_field()`, `zd_hub_project_facts()`, `zd_hub_status_badge()`, `zd_hub_report_file()`, `zd_hub_template_part()`.
 
----
+## Mise à jour depuis la 1.0
 
-## 🏛️ Taxonomies par défaut
+Automatique au premier chargement : la galerie est convertie en liste d'identifiants, les pôles par défaut sont créés et les permaliens régénérés. Les clés méta v1 sont conservées. Voir `CHANGELOG.md`.
 
-### Catégories de projets
-- Eau et Assainissement
-- Éducation
-- Santé
-- Agriculture
-- Protection sociale
-- Développement économique
-
-### Régions (RDC)
-- **Est (prioritaire)** : Kasai, Kasai Central, Kasai Oriental, Katanga, Nord-Kivu, Sud-Kivu, Ituri, Maniema, Tshopo
-- **Autres** : Kinshasa, Kongo Central, Équateur, Sud-Ubangi, Nord-Ubangi, Lomami
-
-### Catégories de rapports
-- Rapport annuel
-- Évaluation de projet
-- Rapport financier
-- Étude d'impact
-
-**Toutes les taxonomies sont librement éditables** depuis l'admin WordPress.
-
----
-
-## 📊 Métadonnées des projets
-
-| Champ | Type | Description |
-|-------|------|-------------|
-| Statut | Sélect | Planifié / En cours / Terminé |
-| Bénéficiaires | Nombre | Nombre de personnes impactées |
-| Budget | Nombre + Devise | Montant + USD/EUR/CDF/XOF |
-| Durée | Dates | Date début + date fin estimée |
-| Progression | % | Indicateur de progression (0-100%) |
-| Équipe | Texte | Noms/titres/contacts responsables |
-| Localisation GPS | Lat/Lng | Coordonnées pour la carte interactive |
-| Galerie | Multi-images | Photos du projet |
-
----
-
-## 📄 Métadonnées des rapports
-
-| Champ | Type | Description |
-|-------|------|-------------|
-| Date du rapport | Date | Date de publication |
-| Année | Année | Pour filtrage par année |
-| Résumé | Texte | Court résumé (100-200 caractères) |
-| PDF | URL | Lien direct du PDF pour téléchargement |
-
----
-
-## 🎨 Widgets Elementor
-
-### 1. **ZD Projets — Liste**
-
-Affiche les projets en grille avec filtrage avancé.
-
-**Contrôles Elementor** :
-- Nombre de projets
-- Colonnes (1-4)
-- Tri (date, titre, aléatoire)
-- Filtres : statut, catégorie, région, localité
-
-**Customisation** :
-- Couleurs, bordures, ombres, espacement de la carte
-- Typographie du titre
-- Style du bouton CTA
-
-### 2. **ZD Rapports — Grille**
-
-Affiche les rapports en grille avec téléchargement PDF.
-
-**Contrôles Elementor** :
-- Nombre de rapports
-- Colonnes (1-4)
-- Filtres : année, catégorie
-
-**Customisation** :
-- Couleurs, bordures, ombres
-- Style du bouton PDF
-
-### 3. **ZD Projets — Carte Interactive**
-
-Affiche les projets sur une carte Leaflet (OpenStreetMap) avec épingles cliquables.
-
-**Contrôles Elementor** :
-- Hauteur de la carte (px)
-- Zoom par défaut (1-18)
-- Centre de la carte (lat/lng)
-- Filtres : statut, catégorie, région
-
-**Customisation** :
-- Couleur des marqueurs
-- Style du popup
-- Zoom et positionnement libre
-
----
-
-## 📁 Structure du plugin
+## Structure
 
 ```
-zd-humanitarian-hub/
-├── zd-humanitarian-hub.php              [fichier principal]
-├── includes/
-│   ├── class-zd-humanitarian-cpt.php         [CPT + taxonomies]
-│   ├── class-zd-humanitarian-meta.php        [métadonnées custom]
-│   └── class-zd-humanitarian-default-terms.php [termes par défaut]
-├── widgets/
-│   ├── class-zd-projects-list-widget.php     [Widget liste projets]
-│   ├── class-zd-reports-grid-widget.php      [Widget grille rapports]
-│   └── class-zd-projects-map-widget.php      [Widget carte interactive]
-├── assets/
-│   ├── css/
-│   │   ├── widgets.css          [CSS widgets frontend]
-│   │   └── admin.css            [CSS admin]
-│   └── js/
-│       ├── projects-map.js      [JS carte Leaflet]
-│       └── admin.js             [JS admin]
-└── README.md                    [cette documentation]
+zd-humanitarian-hub.php     chargement
+includes/                   types de contenu, champs, méta, admin, rendu, blocs, assets, Polylang, installation, Elementor
+templates/                  gabarits et fragments surchargeables
+blocks/*/block.json         métadonnées des blocs
+widgets/                    widgets Elementor (chargés seulement avec Elementor)
+assets/                     CSS/JS du plugin, Leaflet 1.9.4 (vendor)
+languages/                  .pot, FR, DE
+tools/                      chaîne de traduction
 ```
 
----
+## Licence
 
-## 🛠 Pour les développeurs
-
-### Récupérer les métadonnées en template
-
-```php
-// Métadonnées du projet
-$status = get_post_meta($post_id, '_humanitarian_project_status', true);
-$beneficiaries = get_post_meta($post_id, '_humanitarian_project_beneficiaries', true);
-$budget = get_post_meta($post_id, '_humanitarian_project_budget', true);
-$currency = get_post_meta($post_id, '_humanitarian_project_currency', true);
-$latitude = get_post_meta($post_id, '_humanitarian_project_latitude', true);
-$longitude = get_post_meta($post_id, '_humanitarian_project_longitude', true);
-$impact_percentage = get_post_meta($post_id, '_humanitarian_project_impact_percentage', true);
-```
-
-```php
-// Métadonnées du rapport
-$report_date = get_post_meta($post_id, '_humanitarian_report_date', true);
-$report_year = get_post_meta($post_id, '_humanitarian_report_year', true);
-$report_summary = get_post_meta($post_id, '_humanitarian_report_summary', true);
-$pdf_url = get_post_meta($post_id, '_humanitarian_report_pdf_url', true);
-```
-
-### Query personnalisée pour les projets
-
-```php
-$args = [
-    'post_type' => 'humanitarian_project',
-    'posts_per_page' => 10,
-    'tax_query' => [
-        [
-            'taxonomy' => 'project_category',
-            'field' => 'slug',
-            'terms' => 'eau-et-assainissement'
-        ],
-        [
-            'taxonomy' => 'project_region',
-            'field' => 'slug',
-            'terms' => 'nord-kivu'
-        ]
-    ],
-    'meta_query' => [
-        [
-            'key' => '_humanitarian_project_status',
-            'value' => 'ongoing',
-            'compare' => '='
-        ]
-    ]
-];
-
-$query = new WP_Query($args);
-```
-
----
-
-## ❓ FAQ
-
-**Q: Comment mettre à jour les catégories/régions?**
-R: Les catégories et régions sont modifiables directement depuis l'admin WordPress (Projets → Catégories / Régions). Les changements s'appliquent automatiquement à tous les projets.
-
-**Q: La carte ne s'affiche pas?**
-R: Vérifiez que Leaflet est chargé (fichier JS CDN). Assurez-vous que les projets ont des coordonnées GPS (latitude/longitude) remplies.
-
-**Q: Puis-je personnaliser les filtres des widgets?**
-R: Oui! Tous les filtres sont customisables dans les contrôles Elementor de chaque widget.
-
-**Q: Comment exporter les données des projets?**
-R: Utilisez les outils standards WordPress (Export) ou des plugins comme WP All Export.
-
-**Q: Puis-je avoir plusieurs cartes sur la même page?**
-R: Oui, vous pouvez ajouter plusieurs widgets "Carte Interactive" avec des filtres différents.
-
----
-
-## 🔗 Licence & crédits
-
-**Licence** : GPL 2.0 (compatible WordPress)
-
-**Auteur** : JID Technology
-
-**Librairies utilisées** :
-- Leaflet (https://leafletjs.com) — Carte interactive open-source
-- OpenStreetMap — Fonds de carte
-
-**Créé pour** : Zoom-Est & ONG humanitaires
-
----
-
-## 📞 Support
-
-Pour les bugs ou suggestions, contactez l'équipe JID Technology.
-
-**Version actuelle** : 1.0
-**Dernière mise à jour** : Mai 2026
+GPL-2.0-or-later. Leaflet : BSD-2-Clause (`assets/vendor/leaflet/LICENSE`).
