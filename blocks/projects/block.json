@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zd/projects",
+	"title": "Projects",
+	"category": "zd-hub",
+	"icon": "location-alt",
+	"description": "Grid of project cards with status, domain and region filters.",
+	"keywords": [],
+	"textdomain": "zd-humanitarian-hub",
+	"attributes": {
+		"number": {
+			"type": "number",
+			"default": 12
+		},
+		"status": {
+			"type": "string",
+			"default": ""
+		},
+		"domain": {
+			"type": "string",
+			"default": ""
+		},
+		"region": {
+			"type": "string",
+			"default": ""
+		},
+		"showFilters": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"editorScript": "zd-hub-blocks-editor"
+}

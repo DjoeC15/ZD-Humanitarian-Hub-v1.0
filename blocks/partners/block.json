@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zd/partners",
+	"title": "Partners",
+	"category": "zd-hub",
+	"icon": "networking",
+	"description": "Partners grouped by type. Logos only appear with the partner's consent.",
+	"keywords": [],
+	"textdomain": "zd-humanitarian-hub",
+	"attributes": {
+		"type": {
+			"type": "string",
+			"default": ""
+		},
+		"showFilters": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"editorScript": "zd-hub-blocks-editor"
+}

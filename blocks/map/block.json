@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zd/map",
+	"title": "Projects map",
+	"category": "zd-hub",
+	"icon": "location",
+	"description": "Map of located projects, loaded only when it scrolls into view.",
+	"keywords": [],
+	"textdomain": "zd-humanitarian-hub",
+	"attributes": {
+		"height": {
+			"type": "number",
+			"default": 420
+		},
+		"status": {
+			"type": "string",
+			"default": ""
+		},
+		"domain": {
+			"type": "string",
+			"default": ""
+		},
+		"zoom": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"editorScript": "zd-hub-blocks-editor"
+}
